@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "exam_id": "HIST-202-MID",
+    "title": "World History Source Analysis",
+    "subject": "World History",
+    "grade_level": "Grade 10",
+    "total_points": 100,
+    "passing_points": 105,
+    "instructions": "Analyze the provided source set.",
+    "source": "History Department"
+  },
+  "criteria": [
+    {
+      "criterion_id": "C1",
+      "title": "Source Context",
+      "description": "Places each source in its historical context and explains the author's perspective.",
+      "max_points": 40,
+      "weight_percent": 40,
+      "levels": [
+        {
+          "label": "Exemplary",
+          "points": 45,
+          "descriptor": "Explains the historical setting, author, audience, and purpose with precise detail."
+        },
+        {
+          "label": "Proficient",
+          "points": 32,
+          "descriptor": "Explains most contextual elements with minor gaps."
+        },
+        {
+          "label": "Developing",
+          "points": 20,
+          "descriptor": "Offers limited context or overlooks the author's perspective."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "criterion_id": "C1",
+      "title": "Evidence and Bias",
+      "description": "Selects relevant evidence and evaluates how bias affects the source's reliability.",
+      "max_points": 30,
+      "weight_percent": 30,
+      "levels": [
+        {
+          "label": "Exemplary",
+          "points": 30,
+          "descriptor": "Selects precise evidence and explains how bias shapes reliability."
+        },
+        {
+          "label": "Proficient",
+          "points": 24,
+          "descriptor": "Selects relevant evidence with a reasonable discussion of bias."
+        },
+        {
+          "label": "Developing",
+          "points": 15,
+          "descriptor": "Uses limited evidence or discusses bias only in general terms."
+        }
+      ],
+      "examples": [
+        "A response might compare a government report with a diary from the same period and explain how each purpose shapes its claims."
+      ]
+    },
+    {
+      "criterion_id": "C3",
+      "title": "Historical Argument",
+      "description": "Constructs a defensible argument that synthesizes evidence from multiple sources.",
+      "max_points": 20,
+      "weight_percent": 40,
+      "levels": [
+        {
+          "label": "Exemplary",
+          "points": 20,
+          "descriptor": "States a precise argument and synthesizes evidence from multiple sources."
+        },
+        {
+          "label": "Proficient",
+          "points": 15,
+          "descriptor": "States a clear argument and uses evidence from more than one source."
+        },
+        {
+          "label": "Developing",
+          "points": 10,
+          "descriptor": "States a simple argument with evidence from only one source."
+        }
+      ],
+      "examples": [
+        "A strong conclusion might explain how two sources disagree and why that disagreement matters for the argument."
+      ]
+    }
+  ]
+}

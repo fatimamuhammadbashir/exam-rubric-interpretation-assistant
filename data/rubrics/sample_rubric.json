@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "exam": {
+    "exam_id": "BIO-101-MID",
+    "title": "Biology 101: Cells and Genetics Midterm",
+    "subject": "Biology",
+    "grade_level": "Grade 10",
+    "total_points": 100,
+    "passing_points": 60,
+    "instructions": "Answer all four sections. Use evidence from the provided diagrams and data table.",
+    "source": "Science Department"
+  },
+  "criteria": [
+    {
+      "criterion_id": "C1",
+      "title": "Cell Structure and Function",
+      "description": "Explains the structure and function of the cell membrane, nucleus, mitochondria, and chloroplasts, and connects each structure to a specific cellular process.",
+      "max_points": 30,
+      "weight_percent": 30,
+      "levels": [
+        {
+          "label": "Exemplary",
+          "points": 30,
+          "descriptor": "Explains all four structures accurately, connects each to a specific process, and uses precise scientific vocabulary."
+        },
+        {
+          "label": "Proficient",
+          "points": 24,
+          "descriptor": "Explains all four structures accurately and connects most of them to a cellular process."
+        },
+        {
+          "label": "Developing",
+          "points": 18,
+          "descriptor": "Describes most structures but includes one or two inaccuracies or leaves some connections incomplete."
+        },
+        {
+          "label": "Beginning",
+          "points": 10,
+          "descriptor": "Names some structures with limited or inaccurate explanations."
+        }
+      ],
+      "examples": [
+        "A full-credit response might explain that the cell membrane controls what enters and leaves the cell while the mitochondria release energy from glucose.",
+        "A labeled diagram earns credit only when each label is paired with an accurate function."
+      ],
+      "common_errors": [
+        "Confusing chloroplasts with mitochondria.",
+        "Naming an organelle without explaining its function."
+      ]
+    },
+    {
+      "criterion_id": "C2",
+      "title": "Cell Division",
+      "description": "Describes the stages of mitosis and explains how the cell cycle controls growth and repair.",
+      "max_points": 25,
+      "weight_percent": 25,
+      "levels": [
+        {
+          "label": "Exemplary",
+          "points": 25,
+          "descriptor": "Describes every mitotic stage in order, explains one checkpoint, and connects the cell cycle to growth or repair."
+        },
+        {
+          "label": "Proficient",
+          "points": 20,
+          "descriptor": "Describes the main mitotic stages in order and gives a correct example of growth or repair."
+        },
+        {
+          "label": "Developing",
+          "points": 15,
+          "descriptor": "Describes some stages correctly but omits a stage or misorders the sequence."
+        },
+        {
+          "label": "Beginning",
+          "points": 8,
+          "descriptor": "Names mitosis but provides few accurate details about the stages or purpose."
+        }
+      ],
+      "examples": [
+        "A response might sequence prophase, metaphase, anaphase, and telophase, then explain that skin cells divide to replace damaged tissue.",
+        "A diagram of chromosome movement can support the explanation when the stages are labeled correctly."
+      ],
+      "common_errors": [
+        "Placing telophase before anaphase.",
+        "Treating mitosis and meiosis as the same process."
+      ]
+    },
+    {
+      "criterion_id": "C3",
+      "title": "Genetics and Inheritance",
+      "description": "Interprets a Punnett square and explains how genotype and environment can influence phenotype.",
+      "max_points": 30,
+      "weight_percent": 30,
+      "levels": [
+        {
+          "label": "Exemplary",
+          "points": 30,
+          "descriptor": "Completes the Punnett square accurately, interprets genotype and phenotype correctly, and explains an environmental influence with an example."
+        },
+        {
+          "label": "Proficient",
+          "points": 24,
+          "descriptor": "Completes the Punnett square accurately and correctly distinguishes genotype from phenotype."
+        },
+        {
+          "label": "Developing",
+          "points": 18,
+          "descriptor": "Completes part of the Punnett square correctly but confuses genotype and phenotype in the explanation."
+        },
+        {
+          "label": "Beginning",
+          "points": 10,
+          "descriptor": "Attempts the Punnett square with major errors and offers little accurate genetic reasoning."
+        }
+      ],
+      "examples": [
+        "A full-credit answer might show a cross between two heterozygous parents, identify the 3:1 phenotype ratio, and explain that sunlight can affect plant height.",
+        "The explanation can earn credit only when the genotype labels and phenotype interpretation agree."
+      ],
+      "common_errors": [
+        "Reporting the genotype ratio as the phenotype ratio.",
+        "Assuming environment has no effect on phenotype."
+      ]
+    },
+    {
+      "criterion_id": "C4",
+      "title": "Scientific Explanation and Evidence",
+      "description": "Constructs a clear scientific explanation that cites evidence from the provided data and distinguishes observation from inference.",
+      "max_points": 15,
+      "weight_percent": 15,
+      "levels": [
+        {
+          "label": "Exemplary",
+          "points": 15,
+          "descriptor": "States a precise claim, cites relevant data, explains the reasoning, and clearly separates observations from inferences."
+        },
+        {
+          "label": "Proficient",
+          "points": 12,
+          "descriptor": "States a clear claim and cites relevant data with mostly accurate reasoning."
+        },
+        {
+          "label": "Developing",
+          "points": 8,
+          "descriptor": "Includes a claim and some data but does not connect them or confuses observation with inference."
+        },
+        {
+          "label": "Beginning",
+          "points": 4,
+          "descriptor": "Provides an opinion or unsupported summary with little reference to the data."
+        }
+      ],
+      "examples": [
+        "A full-credit response might write: the data show that the treated plants grew taller, which supports the claim that light exposure affects growth.",
+        "An observation states what was measured; an inference explains what the measurement suggests."
+      ],
+      "common_errors": [
+        "Citing a number without explaining what it shows.",
+        "Presenting an inference as a direct observation."
+      ]
+    }
+  ]
+}

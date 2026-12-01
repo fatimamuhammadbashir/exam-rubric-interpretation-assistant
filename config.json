@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "input": {
+    "allowed_extensions": [
+      ".json",
+      ".md",
+      ".markdown",
+      ".txt"
+    ],
+    "max_file_bytes": 200000
+  },
+  "validation": {
+    "weight_tolerance_percent": 0.1
+  },
+  "storage": {
+    "analysis_dir": "var/analyses",
+    "review_dir": "var/reviews"
+  }
+}
