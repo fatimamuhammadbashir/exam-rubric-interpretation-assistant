@@ -51,6 +51,7 @@ python rubrics.py serve-ui
 ```
 
 Open `http://127.0.0.1:8000`. For frontend development, run the API in one terminal and `npm run dev` in `frontend/` (port 5177).
+
 ## Quick Start
 
 Requires Python 3.10 or newer. The project was verified with Python 3.15.2.
