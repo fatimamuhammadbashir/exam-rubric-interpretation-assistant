@@ -15,7 +15,7 @@ This is the Project 6 FIP Beginner capstone. It uses only the Python standard li
 - **Mismatch flags** - detects point, weight, duplicate-ID, missing-evidence, and scoring-level contradictions.
 - **Human review gate** - critical mismatches block approval; warnings require an acknowledging note; approval covers explanatory wording only.
 - **No-grade policy** - no student submission is accepted, no score is calculated, and `final_grade` remains `null` before and after review.
-- **Sample data, tests, and demo** - includes two clean rubrics, one mismatched rubric, 163 automated tests, and a deterministic demo transcript.
+- **Sample data, tests, and demo** - includes two clean rubrics, one mismatched rubric, 185 automated tests, and a deterministic demo transcript.
 
 ## FIP Requirements
 
@@ -28,10 +28,29 @@ This is the Project 6 FIP Beginner capstone. It uses only the Python standard li
 | Flag rubric mismatches for human review | `src/validator.py` reports critical and warning flags with evidence; nothing is auto-corrected. |
 | Never assign final grades without human review | `src/review.py` enforces a named human decision, blocks critical mismatches, and still leaves `final_grade` as `null`. |
 | Sample data | `data/rubrics/` contains clean JSON, clean Markdown, and intentionally mismatched JSON rubrics. |
-| Tests | 163 tests cover loading, extraction, validation, explanations, checklist, review, storage, rendering, CLI, and demo. |
+| Tests | 185 tests cover loading, extraction, validation, explanations, checklist, review, storage, rendering, CLI, and demo. |
 | Demo | `python demo.py` runs the full flow and writes `outputs/demo_transcript.md`. |
 | README | This document explains setup, decisions, safety rules, and limitations. |
 
+## Live demo
+
+**Rubric Lens:** https://fip-rubric-lens.vercel.app
+
+The deployment is a static Vite build plus one Vercel Python function. Vercel functions use ephemeral `/tmp` storage, so analyses and reviews on the live site may reset when a function instance recycles. Use the local browser server for persistent data.
+
+## Browser application (Rubric Lens)
+
+The React client covers rubric input, sample rubrics, criterion and flag evidence, explanatory drafts, the reviewer checklist and the human review gate.
+
+```bash
+cd frontend
+npm install
+npm run build
+cd ..
+python rubrics.py serve-ui
+```
+
+Open `http://127.0.0.1:8000`. For frontend development, run the API in one terminal and `npm run dev` in `frontend/` (port 5177).
 ## Quick Start
 
 Requires Python 3.10 or newer. The project was verified with Python 3.15.2.
@@ -370,7 +389,7 @@ Captured output: [`outputs/demo_transcript.md`](outputs/demo_transcript.md).
 python -m unittest discover -s tests -v
 ```
 
-The suite contains **163 tests** covering:
+The suite contains **185 tests** covering:
 
 - Numeric parsing and criteria normalization.
 - JSON and Markdown loading, BOM handling, invalid input, extensions, and size limits.

@@ -97,8 +97,56 @@ def load_rubric(
             f"Rubric file must be readable UTF-8 text: {exc}", field="rubric_file"
         ) from exc
 
-    source_format = extension.lstrip(".")
-    if extension == ".json":
+    return load_rubric_text(
+        text,
+        source_name=rubric_path.name,
+        source_format=extension.lstrip("."),
+        config=cfg,
+    )
+
+
+def load_rubric_text(
+    text: str,
+    *,
+    source_name: str = "pasted-rubric",
+    source_format: str = "json",
+    config: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Load rubric content supplied by the browser instead of a file path.
+
+    The same extension, size, UTF-8, parsing, and normalization rules as
+    :func:`load_rubric` apply. Nothing about the extracted rubric is repaired.
+    """
+
+    if not isinstance(text, str):
+        raise RubricParseError("Rubric content must be text.", field="rubric_file")
+    cfg = config or load_config()
+    try:
+        size = len(text.encode("utf-8"))
+    except UnicodeError as exc:
+        raise RubricParseError(
+            f"Rubric content must be valid UTF-8 text: {exc}", field="rubric_file"
+        ) from exc
+    if size > cfg["input"]["max_file_bytes"]:
+        raise RubricParseError(
+            f"Rubric content is larger than the "
+            f"{cfg['input']['max_file_bytes']}-byte limit.",
+            field="rubric_file",
+        )
+
+    normalized_format = str(source_format).casefold().lstrip(".")
+    extension = f".{normalized_format}"
+    allowed = cfg["input"]["allowed_extensions"]
+    if extension not in allowed:
+        raise RubricParseError(
+            f"Unsupported rubric format `{extension}`. "
+            f"Allowed extensions: {', '.join(allowed)}.",
+            field="rubric_file",
+        )
+
+    if text.startswith("\ufeff"):
+        text = text[1:]
+    if normalized_format == "json":
         try:
             data = json.loads(text)
         except json.JSONDecodeError as exc:
@@ -112,8 +160,8 @@ def load_rubric(
 
     return normalize_rubric(
         data,
-        source_name=rubric_path.name,
-        source_format=source_format,
+        source_name=source_name,
+        source_format=normalized_format,
     )
 
 

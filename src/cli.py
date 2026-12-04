@@ -117,6 +117,27 @@ def build_parser() -> argparse.ArgumentParser:
         help="Do not write the default reviewed analysis JSON file.",
     )
 
+    serve_ui = subparsers.add_parser(
+        "serve-ui",
+        parents=[common],
+        help="Run the Rubric Lens browser app and local JSON API.",
+    )
+    serve_ui.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Host interface for the local server (default: 127.0.0.1).",
+    )
+    serve_ui.add_argument(
+        "--port",
+        type=int,
+        default=8000,
+        help="Port for the local server (default: 8000).",
+    )
+    serve_ui.add_argument(
+        "--static-dir",
+        help="Path to the built frontend directory (default: frontend/dist).",
+    )
+
     return parser
 
 
@@ -141,6 +162,18 @@ def main(argv: list[str] | None = None) -> int:
 def _dispatch(args: argparse.Namespace) -> int:
     config = load_config(args.config)
     root = Path(args.root) if args.root else None
+
+    if args.command == "serve-ui":
+        from .service import build_service
+        from .web_server import run_web_server
+
+        service = build_service(store_root=root, config=config)
+        return run_web_server(
+            service,
+            host=args.host,
+            port=args.port,
+            static_dir=args.static_dir,
+        )
 
     if args.command == "extract":
         rubric = load_rubric(args.rubric_file, config)
